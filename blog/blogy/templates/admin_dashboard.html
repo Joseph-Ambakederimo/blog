@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Blog Post</title>
+</head>
+<body>
+{% if user.is_authenticated %}
+    {% if  user.id == post.author.id %}
+
+    <h1>Edit Blog Post</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{form.media}}
+        {{ form.as_p }}
+        <button type="submit">Update Post</button>
+    </form>
+
+    {% else %}
+
+    you're not alloowed here!
+
+    {% endif %}
+
+{% else %}
+
+    login frist
+
+    {% endif %}
+</body>
+</html>

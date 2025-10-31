@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">	
+{% load static %}
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="author" content="Untree.co">
+	<link rel="shortcut icon" href="favicon.png">
+
+	<meta name="description" content="" />
+  	<meta name="keywords" content="bootstrap, bootstrap5" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="{% static 'fonts/icomoon/style.css' %}">  
+  <link rel="stylesheet" href="{% static 'fonts/flaticon/font/flaticon.css' %}">
+
+  <!-- <link rel="stylesheet" href="{% static 'plugins/slick-carousel/slick.css' %}">
+  <link rel="stylesheet" href="{% static 'plugins/slick-carousel/slick-theme.css' %}"> -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+
+  <link rel="stylesheet" href="{% static 'css/tiny-slider.css' %}">
+  <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+  <link rel="stylesheet" href="{% static 'css/glightbox.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/styl.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'css/flatpickr.min.css' %}">
+
+  <link rel="stylesheet" href="{% static 'css/vendor.css' %}">
+  <link rel="stylesheet" href="{% static 'css/utility.css' %}">
+
+	<title>{{about}}</title>
+</head>
+
+<style>
+    .site-nav {
+        background-color: red; /* Replace with your desired color code */
+    }
+	.site-footer {
+        background-color: red; /* Replace with your desired color code */
+    }
+</style>
+<body>
+	
+
+	<div class="site-mobile-menu site-navbar-target">
+		<div class="site-mobile-menu-header">
+		  <div class="site-mobile-menu-close">
+			<span class="icofont-close js-menu-toggle"></span>
+		  </div>
+		</div>
+		<div class="site-mobile-menu-body"></div>
+	  </div>
+	
+	
+	  {% include 'nav/navbar.html' %}
+
+	
+<div class="hero overlay inner-page bg-primary py-5">
+	<div class="container">
+		<div class="row align-items-center justify-content-center text-center pt-5">
+			<div class="col-lg-6">
+				<h1 class="heading text-white mb-3" data-aos="fade-up">About Us</h1>
+			</div>
+		</div>
+	</div>
+</div>
+	
+	<!-- <div class="site-cover site-cover-sm same-height overlay single-page" style="background-image: url('{% static 'images/hero_5.jpg' %}');">
+		<div class="container">
+			<div class="row same-height justify-content-center">
+				<div class="col-md-6">
+					<div class="post-entry text-center">
+						<h1 class="mb-4">About Us</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div> -->
+
+<br>
+	
+	<div class="section sec-halfs py-0">
+		<div class="container">
+			<div class="half-content d-lg-flex align-items-stretch">
+				<div class="img" style="background-image: url('{% static 'images/hero_1.jpg' %}')" data-aos="fade-in" data-aos-delay="100">
+					
+				</div>
+				<div class="text">
+					<h2 class="heading text-primary mb-3">Resources for makers and creatives</h2>
+					<p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.</p>
+					<!-- <p><a href="#" class="btn btn-outline-primary py-2">Read more</a></p> -->
+				</div>
+			</div>
+
+			<div class="half-content d-lg-flex align-items-stretch">
+				<div class="img order-md-2" style="background-image: url('images/hero_2.jpg')" data-aos="fade-in">
+					
+				</div>
+				<div class="text">
+					<h2 class="heading text-primary mb-3">We are trusted by more than 5,000 clients</h2>
+					<p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.</p>
+					<!-- <p><a href="#" class="btn btn-outline-primary py-2">Read more</a></p> -->
+				</div>
+			</div>
+		</div>
+
+	</div>
+
+	<div class="section sec-features">
+		<div class="container">
+			<div class="row g-5">
+				<div class="col-12 col-sm-6 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+					<div class="feature d-flex">
+						<span class="bi-bag-check-fill"></span>
+						<div>
+							<h3>Building your blog</h3>
+							<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. </p>
+						</div>
+					</div>
+				</div>
+				<div class="col-12 col-sm-6 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+					<div class="feature d-flex">
+						<span class="bi-wallet-fill"></span>
+						<div>
+							<h3>Resources and insights</h3>
+							<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. </p>
+						</div>
+					</div>
+				</div>
+				<div class="col-12 col-sm-6 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+					<div class="feature d-flex">
+						<span class="bi-pie-chart-fill"></span>
+						<div>
+							<h3>Blog just for you</h3>
+							<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. </p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	
+	<div class="section">
+		<div class="container">
+			
+			<div class="row mb-5">
+				<div class="col-lg-5 mx-auto text-center" data-aos="fade-up">
+					<h2 class="heading text-primary">Our Team</h2>
+					<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. </p>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-lg-4 mb-4 text-center" data-aos="fade-up" data-aos-delay="0">
+					<img src="{% static 'images/person_1.jpg' %}" alt="Image" class="img-fluid w-50 rounded-circle mb-3">
+					<h5 class="text-black">James Griffin</h5>
+					<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. </p>
+				</div>
+				<div class="col-lg-4 mb-4 text-center" data-aos="fade-up" data-aos-delay="100">
+					<img src="{% static 'images/person_2.jpg' %}" alt="Image" class="img-fluid w-50 rounded-circle mb-3">
+					<h5 class="text-black">Claire Smith</h5>
+					<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. </p>
+				</div>
+				<div class="col-lg-4 mb-4 text-center" data-aos="fade-up" data-aos-delay="200">
+					<img src="{% static 'images/person_3.jpg' %}" alt="Image" class="img-fluid w-50 rounded-circle mb-3">
+					<h5 class="text-black">Jessica Wilson</h5>
+					<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. </p>
+				</div>
+
+				<div class="col-lg-4 mb-4 text-center" data-aos="fade-up" data-aos-delay="0">
+					<img src="{% static 'images/person_4.jpg' %}" alt="Image" class="img-fluid w-50 rounded-circle mb-3">
+					<h5 class="text-black">William Anderson</h5>
+					<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. </p>
+				</div>
+				<div class="col-lg-4 mb-4 text-center" data-aos="fade-up" data-aos-delay="100">
+					<img src="{% static 'images/person_5.jpg' %}" alt="Image" class="img-fluid w-50 rounded-circle mb-3">
+					<h5 class="text-black">Julie Harvey</h5>
+					<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. </p>
+				</div>
+				<div class="col-lg-4 mb-4 text-center" data-aos="fade-up" data-aos-delay="200">
+					<img src="{% static 'images/person_2.jpg' %}" alt="Image" class="img-fluid w-50 rounded-circle mb-3">
+					<h5 class="text-black">Shana Clarkson</h5>
+					<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. </p>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+
+
+	<div class="section">
+		<div class="container">
+			<div class="row justify-content-between">
+				<div class="col-lg-7 mb-4 mb-lg-0">
+					<img src="{% static 'images/img_7_sq.jpg' %}" alt="Image" class="img-fluid rounded
+					">
+				</div>
+				<div class="col-lg-4 ps-lg-2">
+					<div class="mb-5">
+						<h2 class="text-black h4">Publishing platform for professional bloggers</h2>
+						<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+					</div>
+					<div class="d-flex mb-3 service-alt">
+						<div>
+							<span class="bi-wallet-fill me-4"></span>
+						</div>
+						<div>
+							<h3>Building your blog</h3>
+							<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+						</div>
+					</div>
+
+					<div class="d-flex mb-3 service-alt">
+						<div>
+							<span class="bi-pie-chart-fill me-4"></span>
+						</div>
+						<div>
+							<h3>Resources and insights</h3>
+							<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+						</div>
+					</div>
+
+					<div class="d-flex mb-3 service-alt">
+						<div>
+							<span class="bi-bag-check-fill me-4"></span>
+						</div>
+						<div>
+							<h3>Blog just for you</h3>
+							<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	{% include 'footer/footer.html' %}
+
+	
+		<!-- Preloader -->
+		<div id="overlayer"></div>
+		<div class="loader">
+		  <div class="spinner-border text-primary" role="status">
+			<span class="visually-hidden">Loading...</span>
+		  </div>
+		</div>
+	
+	
+		<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+		<script src="{% static 'js/tiny-slider.js' %}"></script>
+	
+		<script src="{% static 'js/flatpickr.min.js' %}"></script>
+		
+	<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+	<script>
+	  $(document).ready(function() {
+		$('#load-more-button').on('click', function() {
+		  var offset = $(this).data('offset');
+		  var url = '/load-more/' + offset + '/';
+	
+		  $.ajax({
+			url: url,
+			type: 'GET',
+			dataType: 'json',
+			success: function(data) {
+			  if (data.posts.length > 0) {
+				// Append new posts to the container
+				for (var i = 0; i < data.posts.length; i++) {
+				  var postHtml = '<div class="post"><h3>' + data.posts[i].title + '</h3><p>' + data.posts[i].content + '</p></div>';
+				  $('#post-container').append(postHtml);
+				}
+	
+				// Update the offset for the next load more request
+				$('#load-more-button').data('offset', offset + 10);
+			  } else {
+				// No more posts to load, hide the button
+				$('#load-more-button').hide();
+			  }
+			},
+			error: function(error) {
+			  console.log('Error:', error);
+			}
+		  });
+		});
+	  });
+	
+	  
+	var texts = [
+		"Ex-Googler warns coding bootcamps are lacking",
+		"Intel’s new smart glasses actually look good",
+		"Third text for dynamic change"
+	];
+	
+	var currentIndex = 0;
+	
+	function changeText() {
+		document.getElementById('dynamicText').innerHTML = '<a href="single-post.html">' + texts[currentIndex] + '</a>';
+		currentIndex = (currentIndex + 1) % texts.length;
+	}
+	
+	
+	setInterval(changeText, 3000);
+	
+	</script>
+	
+	
+		<script src="{% static 'js/aos.js' %}"></script>
+		<script src="{% static 'js/glightbox.min.js' %}"></script>
+		<script src="{% static 'js/navbar.js' %}"></script>
+		<script src="{% static 'js/counter.js' %}"></script>
+		<script src="{% static 'js/custom.js' %}"></script>
+	
+		<!-- <script src="{% static 'plugins/jquery/jquery.js' %}"></script> -->
+	<!-- Bootstrap jQuery -->
+	<!-- <script src="{% static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script> -->
+	<!-- Slick Slider -->
+	<!-- <script src="{% static 'plugins/slick-carousel/slick.min.js' %}"></script> -->
+	<!-- Google Map -->
+	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCC72vZw-6tGqFyRhhg5CkF2fqfILn2Tsw"></script>
+	<!-- <script src="{% static 'plugins/google-map/gmap.js' %}"></script> -->
+
+    
+  </body>
+  </html>

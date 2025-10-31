@@ -1,0 +1,39 @@
+{% extends 'dashboard/dashboard.html' %}
+
+{% block content %}
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <h2 class="text-center">Answer Message</h2>
+        <p><strong>Name:</strong> {{ contact.name }}</p>
+        <p><strong>Email:</strong> {{ contact.email }}</p>
+        <p><strong>Subject:</strong> {{ contact.subject }}</p>
+        <p><strong>Message:</strong> {{ contact.txt }}</p>
+
+        <form method="post" action="{% url 'answer_contact' contact.pk %}" class="mt-4">
+          {% csrf_token %}
+          <div class="form-group">
+            <label for="response">Your Response:</label>
+            <textarea name="response" class="form-control" rows="5" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Send Response</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <br>
+{% endblock %}
+<h2>Send Email Reply</h2>
+  <p>Replying to: {{ contact.email }}</p>
+
+  <form method="post" action="">
+    {% csrf_token %}
+    <input type="hidden" name="to_email" value="{{ contact.email }}">
+    <input type="hidden" name="subject" value="Your Subject">
+    
+    <label for="message">Message:</label>
+    <textarea name="message" rows="4" cols="50"></textarea>
+    
+    <button type="submit">Send Reply</button>
+  </form>

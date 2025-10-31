@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div class="container">
+        <div class="row">
+            {% for article in articles %}
+                <div class="col-md-6">
+                    <div class="card mb-3">
+                        {% if article.urlToImage %}
+                            <img src="{{ article.urlToImage }}" class="card-img-top" alt="Image">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title"><span class="badge badge-primary">Headline:</span></h5>
+                            <p class="card-text">{{ article.title }}</p>
+                            <h5 class="card-title"><span class="badge badge-success">Description:</span></h5>
+                            <p class="card-text">{{ article.description }}</p>
+                            <!-- Add any other card content here -->
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+    
+        
+    </div>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    
+</body>
+</html>

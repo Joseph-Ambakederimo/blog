@@ -1,0 +1,275 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Untree.co">
+  <link rel="shortcut icon" href="favicon.png">
+
+  <meta name="description" content="" />
+  <meta name="keywords" content="bootstrap, bootstrap5" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'fonts/icomoon/style.css' %}">
+  <link rel="stylesheet" href="{% static 'fonts/flaticon/font/flaticon.css' %}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+
+  <link rel="stylesheet" href="{% static 'css/tiny-slider.css' %}">
+  <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+  <link rel="stylesheet" href="{% static 'css/glightbox.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <link rel="stylesheet" href="{% static 'css/flatpickr.min.css' %}">
+
+  
+  <title>{% block title %} {{ post.title_tag }} {% endblock %}</title>
+</head>
+<style>
+  .site-nav {
+      background-color: red; /* Replace with your desired color code */
+  }
+  .site-footer {
+        background-color: red; /* Replace with your desired color code */
+    }
+</style>
+<body>
+
+  <div class="site-mobile-menu site-navbar-target">
+    <div class="site-mobile-menu-header">
+      <div class="site-mobile-menu-close">
+        <span class="icofont-close js-menu-toggle"></span>
+      </div>
+    </div>
+    <div class="site-mobile-menu-body"></div>
+  </div>
+
+  {% include 'nav/navbar.html' %}
+ 
+  <div class="site-cover site-cover-sm same-height overlay single-page" style="background-image: url('{% static 'images/hero_5.jpg' %}');">
+    <div class="container">
+      <div class="row same-height justify-content-center">
+        <div class="col-md-6">
+          <div class="post-entry text-center">
+            <h1 class="mb-4">{{ post.title }}</h1>
+            <div class="post-meta align-items-center text-center">
+              <figure class="author-figure mb-0 me-3 d-inline-block"><img src="{% static 'images/person_1.jpg' %}" alt="Image" class="img-fluid"></figure>
+              <span class="d-inline-block mt-1">By: {{ post.author }} 
+                
+              </span>
+              <!-- <span class="d-inline-block mt-1">By Carl Atkinson</span> -->
+              <span>&nbsp;-&nbsp; {{ post.post_date }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="row blog-entries element-animate">
+        <div class="pt-5">
+          <p><a href="{% url 'home' %}">Home</a> - Categories - <a href="{% url 'category' post.category %}" class="white">{{post.category}}</a>  </p>
+        </div>
+        <div class="col-md-12 col-lg-8 main-content">
+
+        <!-- post_detail.html -->
+        
+        <div class="post-content-body">
+          
+          <!-- {% if post.image %}
+          <img src="{{ post.image.url }}" class="img-fluid" >
+          {% endif %} -->
+
+          {% if post.video_url %}
+            <iframe width="560" height="315" src="{{ post.video_url }}" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"   allowfullscreen>
+
+            </iframe>
+          {% endif %}
+
+          <p>{{ post.text|safe }}</p>
+          
+          
+         
+          
+        </div>
+        <!-- <small> 
+          {% if user.is_authenticated %}
+          
+            {% if  user.id == post.author.id %}
+
+              -<a href="{% url 'edit_blog_post' post.pk %}" class="white">Edit</a>
+              -<a href="{% url 'delete_post' post.pk %}" class="white">Delete</a>
+
+            {% endif %}
+
+          {% endif %}
+        </small> -->
+
+        <!-- <form action="" method="POST">
+          {% csrf_token %} 
+          {% if liked   %}
+            <button type="submit" name="post_id" value="{{post.id}}" class="btn btn-danger btn-sm"><i class="bi bi-hand-thumbs-down"></i></button> 
+          {% else %}
+            <button type="submit" name="post_id" value="{{post.id}}" class="btn btn-primary btn-sm"><i class="bi bi-hand-thumbs-up-fill"></i></button> 
+          {% endif %}
+          - {{total_likes}} likes
+          {% if user.is_authenticated %}
+          {% if  user.id == post.author.id %}
+          -<small><a href="{% url 'edit_blog_post' post.pk %}" class="white">Edit Post</a></small> 
+        {% endif %}
+      {% endif %}
+        </form> -->
+
+       
+
+          <div class="pt-5">
+            <p>Categories - <a href="{% url 'category' post.category %}" class="white">{{post.category}}</a> -
+              <!-- <a href="#">Travel</a>   -->
+              
+              Tags: 
+              {% for tag in tags %}
+                  <a href="{% url 'tag_posts' tag %}">#{{ tag }}</a>, </p>
+              {% endfor %}
+            
+
+          </div>
+
+          <p> views: {{ object.num_reads }}</p>
+
+          
+        </div>
+
+        <!-- END main-content -->
+
+        <div class="col-md-12 col-lg-4 sidebar">
+         
+          <!-- END sidebar-box -->
+          <!-- <div class="sidebar-box">
+            <div class="bio text-center">
+              <img src="{% static 'images/person_2.jpg' %}" alt="Image Placeholder" class="img-fluid mb-3">
+              <div class="bio-body">
+                <h2>{{ post.author }}</h2>
+                <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem facilis sunt repellendus excepturi beatae porro debitis voluptate nulla quo veniam fuga sit molestias minus.</p>
+                <p><a href="#" class="btn btn-primary btn-sm rounded px-2 py-2">Read my bio</a></p>
+                <p class="social">
+                  <a href="#" class="p-2"><span class="fa fa-facebook"></span></a>
+                  <a href="#" class="p-2"><span class="fa fa-twitter"></span></a>
+                  <a href="#" class="p-2"><span class="fa fa-instagram"></span></a>
+                  <a href="#" class="p-2"><span class="fa fa-youtube-play"></span></a>
+                </p>
+              </div>
+            </div>
+          </div> -->
+          <!-- END sidebar-box -->  
+          <div class="sidebar-box">
+            <h3 class="heading">Popular Posts</h3>
+            <div class="post-entry-sidebar">
+                <ul>
+                    {% for post in popular_posts %}
+                    <li>
+                        <a href="{% url 'post_detail' post.pk %}">
+                          <!-- {% if post.image %}
+                            <img src="{% static '{{ post.image.url }}' %}" alt="Image placeholder" class="me-4 rounded">
+                           {% endif %} -->
+
+                            <div class="text">
+                                <h4>{{ post.title }}</h4>
+                                <div class="post-meta">
+                                    <!-- Include relevant post details here -->
+                                    <span class="mr-2">{{ post.post_date }}</span>
+                                    <span class="mr-2">views: {{ post.num_reads }}</span>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+          <!-- END sidebar-box -->
+
+          <div class="banner-add text-center">
+            <!-- Advertisement -->
+            <span class="d-block mb-2">- Advertisement -</span>
+            <a href="#">
+                <img src="{% static 'images/ad-banner.jpg' %}" class="img-fluid mx-auto d-block" alt="Advertisement">
+            </a>
+        </div>
+<br>
+<br>
+<div class="sidebar-box">
+  <h3 class="heading">Categories</h3>
+  <ul class="categories">
+    {% for cat in category|slice:":5" %}
+        <li><a href="{% url 'category' cat.name|slugify %}">{{ cat.name }} <span>({{ cat.post_set.count }})</span></a></li>
+    {% endfor %}
+</ul>
+
+</div>
+
+<!-- END sidebar-box -->
+
+<div class="sidebar-box">
+  <h3 class="heading">Tags</h3>
+  <ul class="tags">
+      {% for tag in tags %}
+          <li><a href="{% url 'tag_posts' tag %}">{{ tag }}</a></li>
+      {% endfor %}
+  </ul>
+</div>
+
+        
+        </div>
+        <!-- END sidebar -->
+
+      </div>
+    </div>
+    
+  </section>
+
+	{% include 'footer/footer.html' %}
+
+
+    <!-- Preloader -->
+    <div id="overlayer"></div>
+    <div class="loader">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'js/tiny-slider.js' %}"></script>
+
+    <script src="{% static 'js/flatpickr.min.js' %}"></script>
+
+
+    <script src="{% static 'js/aos.js' %}"></script>
+    <script src="{% static 'js/glightbox.min.js' %}"></script>
+    <script src="{% static 'js/navbar.js' %}"></script>
+    <script src="{% static 'js/counter.js' %}"></script>
+    <script src="{% static 'js/custom.js' %}"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('.reply').click(function(e) {
+                e.preventDefault();
+                var commentId = $(this).data('comment-id');
+                $('.reply-form').hide(); // Hide all other reply forms
+                $(this).closest('.comment').find('.reply-form').show(); // Show the reply form for this comment
+            });
+        });
+    </script>
+  </body>
+  </html>

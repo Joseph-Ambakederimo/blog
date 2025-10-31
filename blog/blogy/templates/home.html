@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% load static %}
+
+
+  {% block content %}
+<br>
+<div class="d-flex align-items-center">
+  <hr class="flex-grow-1 my-4">
+  <h4 class="mx-2 text-danger">News</h4>
+  <hr class="flex-grow-1 my-4">
+</div>
+  <!-- <h4 class="nav-header">News</h4> -->
+
+  <div class="section search-result-wrap">
+    <div class="container">
+      
+      <div class="row posts-entry">
+        <div class="col-lg-8">
+          {% for post in page_obj %}
+          <div class="blog-entry d-flex ">
+            <a href="" class="img-link me-4">
+             
+
+              <!-- {% if post.image %}
+              <img src="{{ post.image.url }}" class="img-fluid" >
+              {% endif %} -->
+          
+          <!-- {% if post.video_url %}
+                         <div class="embed-responsive embed-responsive-16by9">
+                            <iframe class="embed-responsive-item" src="{% static '{{ post.video_url }}' %}" allowfullscreen></iframe>
+                        </div>
+                    {% endif %} -->
+            </a>
+            <div>
+              <div class="post-meta align-items-center text-left clearfix">
+                <!-- <figure class="author-figure mb-0 me-3 float-start"><img src="{% static 'images/person_1.jpg' %}" alt="Image" class="img-fluid"></figure> -->
+								<!-- <span class="d-inline-block mt-1">By <a href="#">David Anderson</a></span> -->
+								<!-- <span class="d-inline-block mt-1">By <a href="#">{{ post.author }}</a>
+                  
+              </span> -->
+								<!-- <span class="d-inline-block mt-1"><a href="{% url 'edit_blog_post' post.pk %}" class="white">Edit</a></span> -->
+                <span class="date">{{ post.post_date|timesince }} &bullet; <a href="{% url 'category' post.category %}" class="white">{{post.category}}</a>
+                  <!-- <small> 
+                    {% if user.is_authenticated %}
+                    
+                      {% if  user.id == post.author.id %}
+  
+                        -<a href="{% url 'edit_blog_post' post.pk %}" class="white">Edit</a>
+                        -<a href="{% url 'delete_post' post.pk %}" class="white">Delete</a>
+  
+                      {% endif %}
+  
+                    {% endif %}
+                  </small> -->
+                </span>
+                <!-- <span class="date">Apr. 14th, 2022 &bullet; <a href="#">Business</a></span> -->
+              </div>
+              
+              
+              <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+              <!-- <p>Number of Reads: {{ object.num_reads }}</p> -->
+              <!-- <p>{{ post.snippet }}.</p> -->
+              <!-- <p>{{ post.text|slice:":100"|safe }}.</p> -->
+              <p><a href="{% url 'post_detail' post.pk %}" class="btn btn-sm btn-outline-primary">Read More</a></p>
+            </div>
+          </div>
+          <br>
+          
+          
+          <!-- <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-10 offset-md-1 mar-bottom-30">
+                    <div class="ads-banner-img text-center">
+                        <img src="{% static 'images/ads.jpg' %}" alt="ads" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+          </div> -->
+          <br>
+
+          {% empty %}
+                <p class="text-muted">No blog posts available.</p>
+          {% endfor %}
+          
+         <!-- <div class="load-more_btn mt-3" id="btn">
+          <button type="button" class="btn btn-success "> Load More</button>
+         </div> -->
+        
+        <nav aria-label="Page navigation example">
+          <ul class="pagination justify-content-center">
+              {% if page_obj.has_previous %}
+                  <li class="page-item">
+                      <a class="page-link" href="?page=1">First</a>
+                  </li>
+                  <li class="page-item">
+                      <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                  </li>
+              {% endif %}
+              {% for num in page_obj.paginator.page_range %}
+                  <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                      <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                  </li>
+              {% endfor %}
+              {% if page_obj.has_next %}
+                  <li class="page-item">
+                      <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                  </li>
+                  <li class="page-item">
+                      <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+                  </li>
+              {% endif %}
+          </ul>
+      </nav>
+    
+      <!-- <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-10 offset-md-1 mar-bottom-30">
+                <div class="ads-banner-img text-center">
+                    <img src="{% static 'images/ads.jpg' %}" alt="ads" class="img-fluid">
+                </div>
+            </div>
+        </div>
+      </div> -->
+
+        </div>  
+       
+        
+        <div class="col-lg-4 sidebar">
+
+          <!-- <div class="sidebar-box search-form-wrap mb-4">
+            <form action="#" class="sidebar-search-form">
+              <span class="bi-search"></span>
+              <input type="text" class="form-control" id="s" placeholder="Type a keyword and hit enter">
+            </form>
+          </div> -->
+          <!-- END sidebar-box -->
+          <div class="sidebar-box">
+            <h3 class="heading">Popular Posts</h3>
+            <div class="post-entry-sidebar">
+                <ul>
+                    {% for post in popular_posts %}
+                    <li>
+                        <a href="{% url 'post_detail' post.pk %}">
+                          <!-- {% if post.image %}
+                            <img src="{% static '{{ post.image.url }}' %}" alt="Image placeholder" class="me-4 rounded">
+                           {% endif %} -->
+
+                            <div class="text">
+                                <h4>{{ post.title }}</h4>
+                                <div class="post-meta">
+                                    <!-- Include relevant post details here -->
+                                    <span class="mr-2">{{ post.post_date }}</span>
+                                    <span class="mr-2">views: {{ post.num_reads }}</span>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+          <!-- END sidebar-box -->
+
+        <!-- <div class="banner-add text-center">
+           
+            <span class="d-block mb-2">- Advertisement -</span>
+            <a href="#">
+                <img src="{% static 'images/ad-banner.jpg' %}" class="img-fluid mx-auto d-block" alt="Advertisement">
+            </a>
+        </div> -->
+        
+					<br>
+					<br>
+
+          <div class="sidebar-box">
+            <h3 class="heading">Categories</h3>
+            <ul class="categories">
+              {% for cat in category|slice:":5" %}
+                  <li><a href="{% url 'category' cat.name|slugify %}">{{ cat.name }} <span>({{ cat.post_set.count }})</span></a></li>
+              {% endfor %}
+          </ul>
+      
+        </div>
+        
+          <!-- END sidebar-box -->
+
+          <div class="sidebar-box">
+            <h3 class="heading">Tags</h3>
+            <ul class="tags">
+                {% for tag in tags %}
+                    <li><a href="{% url 'tag_posts' tag %}">{{ tag }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- <div class="col-sm-12">
+    <div class="banner text-center">
+        <img src="{% static 'images/top-bannner2.jpg' %}" class="img-fluid mx-auto d-block" alt="">
+    </div>
+</div> -->
+<br>
+
+<!-- <script>
+  const loadBtn = document.getElementById(btn);
+  function loadmore() {
+    var _current_item = $('.blog-entry').length
+
+    $.ajax({
+      url:'',
+      type: 'GET',
+      data: {
+        'total_item':_current_item,
+      },
+      beforeSend: function() {
+
+      },
+      success:function(response){
+        console.log(response);
+      },
+      error: function(error){
+        console.log(error);
+      },
+    })
+  }
+  loadBtn.addEventListener("click", () => {
+    loadmore()
+  });
+</script> -->
+  {% endblock %}
+  
